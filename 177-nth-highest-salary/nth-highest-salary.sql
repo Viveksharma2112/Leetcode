@@ -1,11 +1,15 @@
 CREATE FUNCTION getNthHighestSalary(N INT) RETURNS INT
 BEGIN
-    SET N = N - 1;
+  RETURN (
+      # Write your MySQL query statement below.
+    with ranked as(
+        select * ,
+        Dense_Rank() over(order by salary desc) as rnk
+        from Employee
+    )
+    select Distinct salary as getNthHighestSalary from ranked
+    where rnk = N
+ 
 
-    RETURN (
-        SELECT DISTINCT salary
-        FROM Employee
-        ORDER BY salary DESC
-        LIMIT 1 OFFSET N
-    );
+  );
 END
